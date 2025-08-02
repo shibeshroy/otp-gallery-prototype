@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Gallery</title>
+</head>
+<body>
+  <h2>Your Gallery</h2>
+  <div id="gallery"></div>
+
+  <script>
+    async function loadGallery() {
+      try {
+        const res = await fetch('/api/gallery');
+        const files = await res.json();
+
+        const galleryDiv = document.getElementById('gallery');
+        if (files.length === 0) {
+          galleryDiv.innerHTML = "<p>No files found.</p>";
+          return;
+        }
+
+        files.forEach(file => {
+          const img = document.createElement('img');
+          img.src = `/gallery-data/${file}`;
+          img.style.width = "300px";
+          img.style.margin = "10px";
+          galleryDiv.appendChild(img);
+        });
+      } catch (err) {
+        document.getElementById('gallery').innerHTML = "Error loading gallery.";
+        console.error(err);
+      }
+    }
+
+    loadGallery();
+  </script>
+</body>
+</html>
